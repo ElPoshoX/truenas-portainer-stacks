@@ -11,7 +11,7 @@ networks:
 services:
   # 🔒 NordLynx (WireGuard de NordVPN)
   nordlynx:
-    image: ghcr.io/bubuntux/nordlynx:latest
+    image: ghcr.io/bubuntux/nordlynx:latest@sha256:2e1444bec3f67820e04e2755a5eb9d51f2d52453aff577e8a0b52f6cbeb364f3
     container_name: nordlynx
     restart: unless-stopped
     cap_add:
@@ -38,7 +38,7 @@ services:
 
   # 💾 qBittorrent — routed through NordLynx
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:latest
+    image: lscr.io/linuxserver/qbittorrent:latest@sha256:bed7ec2b4268d7a904c864440a78c18ecc53e6b7e054413e9d1c99afb8c7f163
     container_name: qbittorrent
     restart: unless-stopped
     depends_on:
@@ -55,7 +55,7 @@ services:
 
   # 💾 SABnzbd — USENET downloader, routed through NordLynx
   sabnzbd:
-    image: 'lscr.io/linuxserver/sabnzbd:latest'
+    image: 'lscr.io/linuxserver/sabnzbd:latest@sha256:cc7abeeafa20dfba0637d30c60bc70b79656e427c60681cb411fd7b211a39435'
     container_name: sabnzbd
     restart: unless-stopped
     depends_on:
@@ -71,7 +71,7 @@ services:
       - /mnt/HomeLab/Sabnzbd/config:/config
 
   firefox:
-    image: lscr.io/linuxserver/firefox:latest
+    image: lscr.io/linuxserver/firefox:latest@sha256:022148c117d8e11f9c325ae63b5e1fc8f16e45fc7f14a3bfc3f6fafec7b672d3
     container_name: firefox
     restart: unless-stopped
     depends_on:

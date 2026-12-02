@@ -9,7 +9,7 @@ volumes:
 services:
   # Bazarr — Subtitle manager
   bazarr:
-    image: 'lscr.io/linuxserver/bazarr:latest'
+    image: 'lscr.io/linuxserver/bazarr:latest@sha256:b3db4247d3afa0c68bc5aa311bedd67b1caf4b3eabc3a85577682970435d5013'
     container_name: bazarr
     restart: unless-stopped
     ports:
@@ -25,7 +25,7 @@ services:
       - networks_media_net
   # Flaresolverr — Search engine for media
   flaresolverr:
-    image: ghcr.io/flaresolverr/flaresolverr:latest
+    image: ghcr.io/flaresolverr/flaresolverr:latest@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767
     container_name: flaresolverr
     restart: unless-stopped
     ports:
@@ -41,7 +41,7 @@ services:
       - networks_media_net
   # Jellyfin — Media server
   jellyfin:
-    image: 'lscr.io/linuxserver/jellyfin:latest'
+    image: 'lscr.io/linuxserver/jellyfin:latest@sha256:1c60c32d1de1529cc58ea6c7879dd47f89d0d88082b085a66214243de3150b5c'
     container_name: jellyfin
     restart: unless-stopped
     ports:
@@ -55,16 +55,15 @@ services:
       - /mnt/HomeLab/Media-Server/media:/data/media
     networks:
       - networks_media_net
-  # Jellyseerr — Movie and TV show manager
+  # Seerr — Movie and TV show manager
   jellyseerr:
-    image: 'fallenbagel/jellyseerr:latest'
+    init: true
+    image: 'ghcr.io/seerr-team/seerr:v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2'
     container_name: jellyseerr
     restart: unless-stopped
     ports:
       - '30042:5055'
     environment:
-      - PUID=1000
-      - PGID=1000
       - TZ=America/Mexico_City
     volumes:
       - /mnt/HomeLab/Jellyseerr/config:/app/config
@@ -72,7 +71,7 @@ services:
       - networks_media_net  
   # Prowlarr — Indexer manager
   prowlarr:
-    image: 'lscr.io/linuxserver/prowlarr:latest'
+    image: 'lscr.io/linuxserver/prowlarr:latest@sha256:2806c9b763810589c42157730d547c293639e55c7610e9f5069314854639ec48'
     container_name: prowlarr
     restart: unless-stopped
     ports:
@@ -87,7 +86,7 @@ services:
       - networks_media_net
   # Radarr — Movie manager
   radarr:
-    image: 'lscr.io/linuxserver/radarr:latest'
+    image: 'lscr.io/linuxserver/radarr:latest@sha256:77dff080a4596fc5d13ed3af0753aa34747d7b600b8d7b831b6f5bb9e1cbeb9b'
     container_name: radarr
     restart: unless-stopped
     ports:
@@ -103,7 +102,7 @@ services:
       - networks_media_net
   # Sonarr — TV show manager
   sonarr:
-    image: 'lscr.io/linuxserver/sonarr:latest'
+    image: 'lscr.io/linuxserver/sonarr:latest@sha256:5c943771636f8f13b833efc0eae81b9373737435a262503a29157842c052ed0b'
     container_name: sonarr
     restart: unless-stopped
     ports:

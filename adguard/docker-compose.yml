@@ -5,7 +5,7 @@ networks:
 
 services:
   adguard:
-    image: 'adguard/adguardhome:latest'
+    image: 'adguard/adguardhome:v1.0.0@sha256:f00a586f0d1caa74f149340bfb225014960310488ffa838406b89256900a96c2'
     container_name: adguard
     restart: unless-stopped
     ports:
