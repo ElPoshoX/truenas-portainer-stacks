@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /adguard
+    schedule:
+      interval: weekly
+      day: tuesday
+      time: "08:00"
+      timezone: America/Mexico_City
+    open-pull-requests-limit: 3
+  - package-ecosystem: docker
+    directory: /media-server
+    schedule:
+      interval: weekly
+      day: tuesday
+      time: "08:00"
+      timezone: America/Mexico_City
+    open-pull-requests-limit: 3
+  - package-ecosystem: docker
+    directory: /secured-apps
+    schedule:
+      interval: weekly
+      day: tuesday
+      time: "08:00"
+      timezone: America/Mexico_City
+    open-pull-requests-limit: 3
