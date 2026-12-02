@@ -28,9 +28,5 @@ The three streams remain in NPM's configuration, but the Compose file does not
 publish their incoming ports. This manifest does not change port exposure.
 
 Portainer polls the Git repository for Compose changes. It does not execute
-`reconcile.py`. The GitHub Actions workflow validates pull requests and, when
-enabled, applies changes to `main` through NPM's API. Set repository secrets
-`NPM_EMAIL` and `NPM_PASSWORD`, then set repository variable
-`NPM_RECONCILE_ENABLED=true` after the first authenticated dry run succeeds.
-The workflow can also be run manually. Do not put NPM credentials in this public
-repository.
+`reconcile.py`; manifest changes require running the command from an authorized
+machine. Do not put NPM credentials in this public repository.
