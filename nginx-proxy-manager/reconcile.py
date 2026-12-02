@@ -89,10 +89,13 @@ def load_offline(path):
 class Api:
     def __init__(self, base_url, token=None):
         self.base_url = base_url.rstrip("/")
-        if not self.base_url.startswith("https://") and not self.base_url.startswith(
-            ("http://localhost", "http://127.0.0.1")
-        ):
+        parsed = urllib.parse.urlsplit(self.base_url)
+        if (parsed.scheme != "https" and not
+                (parsed.scheme == "http" and parsed.hostname in ("localhost", "127.0.0.1"))):
             raise ValueError("NPM_URL must use HTTPS")
+        if (not parsed.hostname or parsed.username or parsed.password or parsed.path or
+                parsed.query or parsed.fragment):
+            raise ValueError("NPM_URL must be a plain HTTPS origin")
         self.token = token
 
     def request(self, method, path, payload=None):
@@ -136,6 +139,9 @@ def plan(desired, certificates, live_hosts, live_streams):
         raise ValueError("NPM returned an invalid inventory; refusing to reconcile")
     cert_by_id = {cert["id"]: domains(cert["domain_names"]) for cert in certificates}
     cert_by_domains = certificate_lookup(certificates)
+    for item in (*live_hosts, *live_streams):
+        if item["certificate_id"] and item["certificate_id"] not in cert_by_id:
+            raise ValueError("NPM returned an incomplete certificate inventory; refusing to reconcile")
     for kind in ("proxy_hosts", "streams"):
         for item in desired[kind]:
             if tuple(domains(item["certificate_domains"])) and tuple(
